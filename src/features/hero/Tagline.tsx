@@ -1,18 +1,15 @@
 import { profile } from '../../content/profile'
 import { typingSchedule } from '../../lib/typing'
-import { LETTER_STAGGER_MS, NAME_START_MS } from './AnimatedName'
+import { NAME_SETTLE_MS } from './AnimatedName'
 
-const NAME_LETTERS = profile.first.length + profile.last.length + 1
-// Start once the last letter has (nearly) finished rising.
-const TYPE_START_MS = NAME_START_MS + NAME_LETTERS * LETTER_STAGGER_MS + 350
 const SEPARATOR_CHARS = 3 // " / "
 
-/** Monospace tagline that types in segment by segment after the name lands. */
+/** Monospace tagline that types in segment by segment after the name settles. */
 export function Tagline() {
   const items = profile.tagline
   const schedule = typingSchedule(
     items.map((item, i) => item.length + (i < items.length - 1 ? SEPARATOR_CHARS : 0)),
-    TYPE_START_MS,
+    NAME_SETTLE_MS,
   )
   return (
     <p className="mt-6 font-mono text-[11px] leading-6 tracking-[0.14em] uppercase">

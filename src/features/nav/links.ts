@@ -7,8 +7,8 @@ export interface NavLink {
 
 export const navLinks: readonly NavLink[] = [
   { label: 'Home', to: '/' },
-  { label: 'About', to: '/#about', section: 'about' },
   { label: 'Projects', to: '/projects', section: 'projects' },
+  { label: 'About', to: '/#about', section: 'about' },
   { label: 'Experience', to: '/experience', section: 'experience' },
   { label: 'Contact', to: '/#contact', section: 'contact' },
 ]

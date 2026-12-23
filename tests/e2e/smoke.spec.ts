@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test'
 
 const routes: [path: string, h1: string][] = [
   ['/', 'Ayrton Wong.'],
-  ['/projects', "Things I've built."],
-  ['/experience', 'Where I have worked.'],
+  ['/projects', "Stuff I've built."],
+  ['/experience', "Where I've worked."],
   ['/projects/looplanner', 'LooPlanner'],
   ['/projects/does-not-exist', 'Nothing here.'],
   ['/nope', 'Nothing here.'],
@@ -160,4 +160,67 @@ test('tab icon is the supplied favicon and is served', async ({ page, request })
   const res = await request.get('/favicon.png')
   expect(res.status()).toBe(200)
   expect(res.headers()['content-type']).toContain('image/png')
+})
+
+test('home carousel: opens on a lead project, steps with buttons, and opens a project', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const section = page.locator('#projects')
+  await expect(section.getByText('Project 2 of 4')).toBeVisible()
+  const cards = section.getByRole('list', { name: 'Featured projects' }).getByRole('heading')
+  const lead = await cards.nth(1).innerText()
+  expect(['LooPlanner', 'Skill Router', 'Relay']).toContain(lead)
+
+  const prev = section.getByRole('button', { name: 'Previous project' })
+  const next = section.getByRole('button', { name: 'Next project' })
+
+  await prev.click()
+  await expect(section.getByText('Project 1 of 4')).toBeVisible()
+  await expect(prev).toBeDisabled()
+
+  for (let i = 0; i < 3; i++) await next.click()
+  await expect(section.getByText('Project 4 of 4')).toBeVisible()
+  await expect(next).toBeDisabled()
+
+  await prev.click()
+  await prev.click()
+  await expect(section.getByText('Project 2 of 4')).toBeVisible()
+  await section.getByRole('link', { name: lead, exact: true }).click()
+  await expect(page).toHaveURL(/\/projects\/[a-z-]+$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(lead)
+})
+
+test('projects filters sync with URL, handle unknown params, and clear empty results', async ({
+  page,
+}) => {
+  await page.goto('/projects?status=bogus&type=unknown')
+  await expect(page.getByRole('button', { name: 'All' }).first()).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(page.getByText('9 projects')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Finished' }).click()
+  await page.getByRole('button', { name: 'AI tools' }).click()
+  await expect(page).toHaveURL(/status=finished/)
+  await expect(page).toHaveURL(/type=ai-tools/)
+  await expect(page.getByText('Showing 1 of 9 projects')).toBeVisible()
+
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Finished' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(page.getByRole('button', { name: 'AI tools' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(page.getByText('Showing 1 of 9 projects')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Games' }).click()
+  await expect(page.getByText('No projects match those filters.')).toBeVisible()
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(page).toHaveURL(/\/projects$/)
+  await expect(page.getByText('9 projects')).toBeVisible()
 })

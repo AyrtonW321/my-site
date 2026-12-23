@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useViewTransitionState } from 'react-router'
 import { ArrowIcon } from '../../components/ui/ArrowIcon'
 import { Card } from '../../components/ui/Card'
 import { Tag } from '../../components/ui/Tag'
@@ -17,14 +17,22 @@ interface Props {
 export function ProjectCard({ project, index, headingLevel = 3 }: Props) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const { github } = project.links
+  const to = `/projects/${project.slug}`
+  const isTransitioning = useViewTransitionState(to)
   return (
     <div className="group relative h-full rounded-[20px]">
       <Card interactive className="h-full p-4 pb-6">
-        <ProjectMedia project={project} tone={index % 2 === 0 ? 'accent' : 'neutral'} />
+        <ProjectMedia
+          project={project}
+          tone={index % 2 === 0 ? 'accent' : 'neutral'}
+          nested
+          viewTransitionName={isTransitioning ? `project-cover-${project.slug}` : undefined}
+        />
         <div className="mt-5 flex items-baseline justify-between gap-4 px-2">
           <Heading className="text-lg font-medium tracking-tight">
             <Link
-              to={`/projects/${project.slug}`}
+              to={to}
+              viewTransition
               className="after:absolute after:inset-0 after:rounded-[20px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
             >
               {project.title}

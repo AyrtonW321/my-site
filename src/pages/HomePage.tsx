@@ -11,8 +11,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <AboutSection />
       <FeaturedProjects />
+      <AboutSection />
       <ExperienceSummary />
       <ContactSection />
     </>
