@@ -9,59 +9,8 @@ import skillRouterThumbnail from '../assets/projects/skill-router/thumbnail.webp
 import spaceMiningThumbnail from '../assets/projects/space-mining/thumbnail.webp'
 import type { Project } from './types'
 
+// Newest first, by start date; the projects page and "next project" follow array order.
 export const projects: readonly Project[] = [
-  {
-    slug: 'lumen',
-    title: 'Lumen',
-    year: 2026,
-    status: 'wip',
-    kind: 'data-ml',
-    summary:
-      'A local lead tracker and call logger that ranks leads with a PyTorch model and suggests the next step.',
-    tags: ['Python', 'PyTorch', 'SQLite', 'TypeScript'],
-    thumbnail: lumenThumbnail,
-    links: { github: 'https://github.com/AyrtonW321/Lumen' },
-    body: [
-      {
-        heading: 'The problem',
-        paragraphs: [
-          'When you call leads for work, the notes, contacts, follow-up dates and call results end up spread across spreadsheets and dialers. Lumen keeps all of that in one app on your own computer.',
-        ],
-      },
-      {
-        heading: 'How it works',
-        paragraphs: [
-          'A Python server keeps everything in SQLite, with a TypeScript interface on top. Simple rules read the history of each lead and suggest what to do next. A PyTorch logistic regression model learns from logged calls and ratings to rank the leads, and some leads are held back to check that it beats guessing the average.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'fillsight',
-    title: 'Fillsight',
-    year: 2026,
-    status: 'wip',
-    kind: 'data-ml',
-    summary:
-      'Fuel-price analytics for the Greater Toronto Area: a station explorer, price history and insights, currently a demo on sample data.',
-    tags: ['React', 'TypeScript', 'Vite'],
-    thumbnail: fillsightThumbnail,
-    links: { github: 'https://github.com/AyrtonW321/Fillsight' },
-    body: [
-      {
-        heading: 'The problem',
-        paragraphs: [
-          'It is hard to compare fuel prices around the Greater Toronto Area, or to tell whether today is a good day to fill up. Fillsight puts stations, prices and price history in one place.',
-        ],
-      },
-      {
-        heading: "How it's built",
-        paragraphs: [
-          'It uses React, TypeScript and Vite, with Recharts for the price history. Every station and price is made-up sample data for now. The next step is replacing it with approved public datasets.',
-        ],
-      },
-    ],
-  },
   {
     slug: 'relay',
     title: 'Relay',
@@ -173,6 +122,58 @@ export const projects: readonly Project[] = [
         heading: "How it's built",
         paragraphs: [
           'It is written in Luau in Roblox Studio. Devices, faults, prices and workers are all stored as data, so adding a new device does not mean writing new code. The server controls money, inventory and saving, so players cannot change those from their side.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'lumen',
+    title: 'Lumen',
+    year: 2026,
+    status: 'wip',
+    kind: 'data-ml',
+    summary:
+      'A local lead tracker and call logger that ranks leads with a PyTorch model and suggests the next step.',
+    tags: ['Python', 'PyTorch', 'SQLite', 'TypeScript'],
+    thumbnail: lumenThumbnail,
+    links: { github: 'https://github.com/AyrtonW321/Lumen' },
+    body: [
+      {
+        heading: 'The problem',
+        paragraphs: [
+          'When you call leads for work, the notes, contacts, follow-up dates and call results end up spread across spreadsheets and dialers. Lumen keeps all of that in one app on your own computer.',
+        ],
+      },
+      {
+        heading: 'How it works',
+        paragraphs: [
+          'A Python server keeps everything in SQLite, with a TypeScript interface on top. Simple rules read the history of each lead and suggest what to do next. A PyTorch logistic regression model learns from logged calls and ratings to rank the leads, and some leads are held back to check that it beats guessing the average.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'fillsight',
+    title: 'Fillsight',
+    year: 2026,
+    status: 'wip',
+    kind: 'data-ml',
+    summary:
+      'Fuel-price analytics for the Greater Toronto Area: a station explorer, price history and insights, currently a demo on sample data.',
+    tags: ['React', 'TypeScript', 'Vite'],
+    thumbnail: fillsightThumbnail,
+    links: { github: 'https://github.com/AyrtonW321/Fillsight' },
+    body: [
+      {
+        heading: 'The problem',
+        paragraphs: [
+          'It is hard to compare fuel prices around the Greater Toronto Area, or to tell whether today is a good day to fill up. Fillsight puts stations, prices and price history in one place.',
+        ],
+      },
+      {
+        heading: "How it's built",
+        paragraphs: [
+          'It uses React, TypeScript and Vite, with Recharts for the price history. Every station and price is made-up sample data for now. The next step is replacing it with approved public datasets.',
         ],
       },
     ],
