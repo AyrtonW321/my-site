@@ -19,12 +19,20 @@ export function applyTheme(theme: Theme) {
   }
 }
 
+let latest: ViewTransition | undefined
+
 /** Circular reveal growing from `origin`; instant when unsupported or motion is reduced. */
 export function toggleWithTransition(next: Theme, origin: { x: number; y: number }) {
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   if (!document.startViewTransition || reduced) return applyTheme(next)
-  const style = document.documentElement.style
-  style.setProperty('--vt-x', `${origin.x}px`)
-  style.setProperty('--vt-y', `${origin.y}px`)
-  document.startViewTransition(() => applyTheme(next))
+  const root = document.documentElement
+  root.style.setProperty('--vt-x', `${origin.x}px`)
+  root.style.setProperty('--vt-y', `${origin.y}px`)
+  root.dataset.themeTransition = 'true'
+  const transition = document.startViewTransition(() => applyTheme(next))
+  latest = transition
+  void transition.finished.finally(() => {
+    // A second toggle ends the first transition early; only the newest one may clear the flag.
+    if (latest === transition) delete root.dataset.themeTransition
+  })
 }

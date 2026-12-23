@@ -107,6 +107,7 @@
 
 /* Theme switch: the new theme spreads from the toggle as a soft-edged wave, and inside the
    wave it blooms through a grid of growing dots ("pixels") until the screen is fully covered.
+   Scoped to data-theme-transition so route view transitions run independently.
    Browsers without @property or masks fall back to an instant switch. */
 @property --pix-r {
   syntax: '<percentage>';
@@ -118,12 +119,16 @@
   inherits: false;
   initial-value: 400vmax;
 }
-::view-transition-old(root),
-::view-transition-new(root) {
+:root[data-theme-transition='true']::view-transition-old(root),
+:root[data-theme-transition='true']::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-::view-transition-new(root) {
+/* Project covers stay part of the page during the wipe instead of fading on their own. */
+:root[data-theme-transition='true'] .project-cover {
+  view-transition-name: none !important;
+}
+:root[data-theme-transition='true']::view-transition-new(root) {
   -webkit-mask-image:
     radial-gradient(
       circle farthest-corner at center,
@@ -250,13 +255,22 @@
   .hero-bar {
     animation: bar-grow 450ms var(--ease-out) both;
   }
-  .hero-letter {
-    display: inline-block;
-    animation: letter-rise 600ms var(--ease-out) both;
+  .hero-curve {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: curve-draw 1100ms var(--ease-out) both;
   }
   .hero-type {
     animation-name: type-in;
     animation-fill-mode: both;
+  }
+  .tick-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: tick-draw 260ms var(--ease-out) both;
+  }
+  .group\/shuttle:hover .shuttlecock {
+    animation: shuttle-arc 550ms var(--ease-out);
   }
 }
 @keyframes bar-grow {
@@ -267,14 +281,12 @@
     width: 3.5rem;
   }
 }
-@keyframes letter-rise {
+@keyframes curve-draw {
   from {
-    opacity: 0;
-    transform: translateY(0.35em);
+    stroke-dashoffset: 1;
   }
   to {
-    opacity: 1;
-    transform: none;
+    stroke-dashoffset: 0;
   }
 }
 @keyframes type-in {
@@ -283,6 +295,66 @@
   }
   to {
     clip-path: inset(0);
+  }
+}
+@keyframes tick-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes shuttle-arc {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  45% {
+    transform: translate(6px, -6px) rotate(18deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* Carousel: hide scrollbar cleanly, add scroll-driven depth when supported & motion allowed. */
+.carousel-track {
+  scrollbar-width: none;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+@supports (animation-timeline: view(inline)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-card {
+      animation: carousel-scale linear both;
+      animation-timeline: view(inline);
+      animation-range: cover 0% cover 100%;
+    }
+    .carousel-card .project-media-img {
+      animation: carousel-blur linear both;
+      animation-timeline: view(inline);
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+@keyframes carousel-scale {
+  0%,
+  100% {
+    transform: scale(0.88);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+@keyframes carousel-blur {
+  0%,
+  100% {
+    filter: blur(3px);
+  }
+  40%,
+  60% {
+    filter: blur(0px);
   }
 }
 

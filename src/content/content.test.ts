@@ -15,8 +15,15 @@ describe('content integrity (always on)', () => {
     for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   })
 
-  it('features at most 4 projects', () => {
-    expect(projects.filter((p) => p.featured).length).toBeLessThanOrEqual(4)
+  it('points every showcase slug at an existing browsable project', () => {
+    expect(profile.showcase.length).toBeGreaterThan(0)
+    const bySlug = new Map(projects.map((p) => [p.slug, p]))
+    for (const slug of profile.showcase) {
+      const match = bySlug.get(slug)
+      expect(match, slug).toBeDefined()
+      expect(match?.status, slug).not.toBe('planned')
+    }
+    for (const slug of profile.showcaseLeads) expect(profile.showcase).toContain(slug)
   })
 
   it('keeps index.html meta tags in sync with the profile', () => {
@@ -49,7 +56,7 @@ describe('content integrity (always on)', () => {
   })
 })
 
-// Run with `npm run test:launch` (vitest --mode launch). Not part of CI until M8.
+// Run with `npm run test:launch` (vitest --mode launch).
 describe.skipIf(import.meta.env.MODE !== 'launch')('launch gate', () => {
   it('gives every done/wip project a thumbnail', () => {
     for (const p of projects.filter((p) => p.status !== 'planned')) {

@@ -10,10 +10,17 @@ interface Props {
   sectionActive: boolean
 }
 
-/** The link row with a single highlight that slides between active links. */
+interface PillBox {
+  left: number
+  right: number
+  direction: 'left' | 'right' | 'none'
+}
+
+/** The link row with a single highlight whose leading edge moves first and trailing edge catches up. */
 export function NavPill({ activeLabel, sectionActive }: Props) {
   const list = useRef<HTMLUListElement>(null)
-  const [box, setBox] = useState<{ x: number; w: number } | null>(null)
+  const prevLeft = useRef<number | null>(null)
+  const [box, setBox] = useState<PillBox | null>(null)
   // No slide-in from zero on first paint.
   const [ready, setReady] = useState(false)
 
@@ -22,7 +29,23 @@ export function NavPill({ activeLabel, sectionActive }: Props) {
     if (!ul) return
     const measure = () => {
       const el = ul.querySelector<HTMLElement>('[aria-current]')
-      setBox(el ? { x: el.offsetLeft, w: el.offsetWidth } : null)
+      if (!el) {
+        prevLeft.current = null
+        setBox(null)
+        return
+      }
+      const left = el.offsetLeft
+      const right = Math.max(0, ul.clientWidth - (el.offsetLeft + el.offsetWidth))
+      const direction: PillBox['direction'] =
+        prevLeft.current === null
+          ? 'none'
+          : left > prevLeft.current
+            ? 'right'
+            : left < prevLeft.current
+              ? 'left'
+              : 'none'
+      prevLeft.current = left
+      setBox({ left, right, direction })
     }
     measure()
     const observer = new ResizeObserver(measure)
@@ -35,18 +58,24 @@ export function NavPill({ activeLabel, sectionActive }: Props) {
     return () => cancelAnimationFrame(id)
   }, [])
 
+  const transition = !ready
+    ? undefined
+    : box?.direction === 'right'
+      ? 'right 200ms var(--ease-out) 0ms, left 280ms var(--ease-spring) 55ms, opacity 180ms ease'
+      : box?.direction === 'left'
+        ? 'left 200ms var(--ease-out) 0ms, right 280ms var(--ease-spring) 55ms, opacity 180ms ease'
+        : 'left 240ms var(--ease-out), right 240ms var(--ease-out), opacity 180ms ease'
+
   return (
     <ul ref={list} className="relative ml-3 flex items-center gap-0.5">
       <span
         aria-hidden="true"
-        className={cn(
-          'absolute top-0 left-0 h-full rounded-full bg-surface-2',
-          ready && 'transition-[transform,width,opacity] duration-250 ease-spring',
-        )}
+        className={cn('pointer-events-none absolute inset-y-0 rounded-full bg-surface-2')}
         style={{
-          transform: `translateX(${box?.x ?? 0}px)`,
-          width: box?.w ?? 0,
+          left: box?.left ?? 0,
+          right: box?.right ?? 0,
           opacity: box ? 1 : 0,
+          transition,
         }}
       />
       {navLinks.map((l) => (

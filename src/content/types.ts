@@ -1,12 +1,14 @@
 export type ProjectStatus = 'done' | 'wip' | 'planned'
 
+export type ProjectKind = 'ai-tools' | 'data-ml' | 'web' | 'games' | 'hardware'
+
 export interface Project {
   slug: string
   title: string
   /** Omit for planned projects that have no date yet. */
   year?: number | string
   status: ProjectStatus
-  featured: boolean
+  kind: ProjectKind
   /** One line for cards. Required unless the project is only planned. */
   summary?: string
   tags: string[]
@@ -46,14 +48,10 @@ export interface Profile {
   tagline: string[]
   description: string
   intro: { lead: string; body: string }
-  building: {
-    verb: string
-    subject: string
-    /** Line above the current-project box. */
-    callout: string
-    /** Which project the box shows. */
-    projectSlug: string
-  }
+  /** Project slugs in the homepage carousel; the order is shuffled on each page load. */
+  showcase: readonly string[]
+  /** The showcase slugs that may come up first. */
+  showcaseLeads: readonly string[]
   basedIn: { from: string; to: string }
   toolbox: string[]
   offTheClock: { activity: string; cadence: string }[]

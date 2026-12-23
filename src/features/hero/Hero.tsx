@@ -1,12 +1,14 @@
 import { Container } from '../../components/ui/Container'
 import { profile } from '../../content/profile'
 import { AnimatedName } from './AnimatedName'
+import { FourierCurve } from './FourierCurve'
 import { QuickLinks } from './QuickLinks'
 import { Tagline } from './Tagline'
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="pt-28 md:pt-40">
+    <section aria-labelledby="hero-title" className="relative overflow-x-clip pt-28 md:pt-40">
+      <FourierCurve />
       <Container>
         <div className="hero-bar h-1 w-14 bg-accent" />
         <AnimatedName />

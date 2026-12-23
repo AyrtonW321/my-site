@@ -3,13 +3,18 @@ import type { Experience, Project } from '../content/types'
 import { experiencePeriod, getCurrentRole, isCurrent } from './experience'
 import { formatDateRange, formatMonthYear } from './format'
 import {
+  filterProjects,
   getBySlug,
-  getFeatured,
-  getLatestFinished,
   getListed,
   getNext,
   getPlanned,
+  getShowcase,
+  openingIndex,
+  shuffleShowcase,
+  kindLabel,
+  parseProjectFilters,
   projectBadge,
+  serializeProjectFilters,
   statusLabel,
 } from './projects'
 
@@ -18,7 +23,7 @@ const mk = (slug: string, over: Partial<Project> = {}): Project => ({
   title: slug,
   year: 2026,
   status: 'done',
-  featured: false,
+  kind: 'web',
   summary: 's',
   tags: [],
   links: {},
@@ -35,23 +40,29 @@ describe('format', () => {
 
 describe('projects selectors', () => {
   const list = [
-    mk('a', { featured: true }),
-    mk('b', { featured: true, status: 'wip' }),
-    mk('c', { featured: true, status: 'planned' }),
-    mk('d'),
-    mk('e', { featured: true }),
-    mk('f', { featured: true }),
-    mk('g', { featured: true }),
+    mk('a', { kind: 'ai-tools' }),
+    mk('b', { status: 'wip', kind: 'data-ml' }),
+    mk('c', { status: 'planned', kind: 'web' }),
+    mk('d', { kind: 'games' }),
+    mk('e', { status: 'wip', kind: 'games' }),
   ]
 
-  it('features at most 4 and never planned ones', () => {
-    const featured = getFeatured(list)
-    expect(featured.map((p) => p.slug)).toEqual(['a', 'b', 'e', 'f'])
+  it('returns showcase projects in requested order and skips planned or unknown slugs', () => {
+    const shown = getShowcase(['d', 'a', 'c', 'missing', 'b'], list)
+    expect(shown.map((p) => p.slug)).toEqual(['d', 'a', 'b'])
   })
 
-  it('picks the first completed project as the latest finished', () => {
-    expect(getLatestFinished(list)?.slug).toBe('a')
-    expect(getLatestFinished([mk('w', { status: 'wip' })])).toBeUndefined()
+  it('shuffles the showcase and opens on a random lead project', () => {
+    const items = ['a', 'b', 'd', 'e'].map((slug) => mk(slug))
+    const openers = new Set<string>()
+    for (let seed = 0; seed < 50; seed++) {
+      let n = seed
+      const random = () => (n = (n * 7 + 3) % 101) / 101
+      const shown = shuffleShowcase(items, ['a', 'b'], random)
+      expect(shown.map((p) => p.slug).sort()).toEqual(['a', 'b', 'd', 'e'])
+      openers.add(shown[openingIndex(shown.length)]!.slug)
+    }
+    expect([...openers].sort()).toEqual(['a', 'b'])
   })
 
   it('splits listed and planned', () => {
@@ -69,6 +80,48 @@ describe('projects selectors', () => {
     expect(projectBadge(mk('x', { status: 'wip' }))).toBe('WIP')
     expect(projectBadge(mk('x'))).toBe('2026')
     expect(projectBadge(mk('x', { year: undefined }))).toBe('')
+  })
+
+  it('parses filter params and treats unknown values as all', () => {
+    expect(parseProjectFilters(new URLSearchParams())).toEqual({ status: 'all', type: 'all' })
+    expect(parseProjectFilters(new URLSearchParams('status=finished&type=ai-tools'))).toEqual({
+      status: 'finished',
+      type: 'ai-tools',
+    })
+    expect(parseProjectFilters(new URLSearchParams('status=bogus&type=nope'))).toEqual({
+      status: 'all',
+      type: 'all',
+    })
+  })
+
+  it('serializes only non-default filter values', () => {
+    expect(serializeProjectFilters({ status: 'all', type: 'all' }).toString()).toBe('')
+    expect(serializeProjectFilters({ status: 'in-progress', type: 'games' }).toString()).toBe(
+      'status=in-progress&type=games',
+    )
+  })
+
+  it('filters listed projects by status and type', () => {
+    expect(filterProjects(list, { status: 'all', type: 'all' }).map((p) => p.slug)).toEqual([
+      'a',
+      'b',
+      'd',
+      'e',
+    ])
+    expect(filterProjects(list, { status: 'finished', type: 'all' }).map((p) => p.slug)).toEqual([
+      'a',
+      'd',
+    ])
+    expect(
+      filterProjects(list, { status: 'in-progress', type: 'games' }).map((p) => p.slug),
+    ).toEqual(['e'])
+    expect(filterProjects(list, { status: 'finished', type: 'hardware' })).toEqual([])
+  })
+
+  it('labels project kinds', () => {
+    expect(kindLabel('ai-tools')).toBe('AI tools')
+    expect(kindLabel('data-ml')).toBe('Data and ML')
+    expect(kindLabel('hardware')).toBe('Hardware')
   })
 })
 

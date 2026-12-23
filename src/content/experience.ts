@@ -6,19 +6,20 @@ export const experience: readonly Experience[] = [
   {
     id: 'haneco-energy',
     role: 'Energy Specialist',
-    company: 'Haneco Energy',
+    company: 'Haneco Lighting Canada',
     kind: 'Co-op',
     location: 'Markham',
     label: 'CO-OP',
     start: '2026-09',
     end: '2026-12',
     summary:
-      'Outreach for solar and lighting energy assessments through SaveOnEnergy incentive programs.',
+      'Cold calling businesses about solar, LED and battery storage incentives, and building tools for the sales team.',
     bullets: [
-      'Call around 50 leads per day to book business meetings, working toward a target of 10 booked meetings per week',
-      'Use ZoomInfo to find decision-makers at target companies and log every call outcome and follow-up in MyPhoner (CRM)',
-      'Send outreach emails to businesses to follow up on leads and open new conversations',
-      'Inform business owners about government incentive and rebate programs, such as Save on Energy, for lighting and solar upgrades',
+      'Booked 90+ meetings in four months by cold calling about 50 leads per day, with some advancing to pre-proposal and contract discussions',
+      'Pitched solar, LED and battery storage (BESS) incentives to clients in Ontario, BC and Quebec, and booked appointments with US partners in Chicago, Texas and California',
+      'Wrote a Python script using map data and the MyPhoner API to separate new leads from old, adding new tenants and facilities to the CRM',
+      'Built and tested a call-logging tool, then researched newer CRM platforms and proposed a migration plan',
+      'Introduced Read AI, ChatGPT and Wispr Flow to solve team problems with meeting notes, email drafting and new-hire script practice',
     ],
   },
   {

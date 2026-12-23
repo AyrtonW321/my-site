@@ -1,12 +1,12 @@
 import { Card } from '../../components/ui/Card'
 import { Label } from '../../components/ui/Label'
-import { getCurrentRole, experiencePeriod } from '../../lib/experience'
+import { experiencePeriod, getCurrentRole } from '../../lib/experience'
 
 export function NowCard() {
   const role = getCurrentRole()
   if (!role) return null
   return (
-    <Card className="flex min-h-[260px] flex-col justify-between gap-10 md:min-h-[360px]">
+    <Card className="flex flex-col justify-between gap-8">
       <span className="inline-flex w-fit items-center gap-1.5 rounded-md bg-accent-soft px-2 py-1 font-mono text-[10px] tracking-[0.14em] text-accent-text">
         <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
         NOW

@@ -4,7 +4,7 @@ import { Label } from '../../components/ui/Label'
 import { Tag } from '../../components/ui/Tag'
 import { buttonClass } from '../../components/ui/buttonStyles'
 import type { Project } from '../../content/types'
-import { getNext, statusLabel } from '../../lib/projects'
+import { getNext, kindLabel, statusLabel } from '../../lib/projects'
 import { ProjectMedia } from './ProjectMedia'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
@@ -45,6 +45,7 @@ export function ProjectDetail({ project }: { project: Project }) {
     <>
       <Link
         to="/projects"
+        viewTransition
         className="inline-flex min-h-11 items-center text-sm text-text-2 hover:text-text"
       >
         ← All projects
@@ -56,7 +57,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               <span className="text-accent-text">{project.year}</span> /{' '}
             </>
           )}
-          Project
+          {kindLabel(project.kind)}
         </Label>
         <h1 className="mt-3 text-[40px] leading-[1.05] font-semibold tracking-[-0.04em] md:text-6xl">
           {project.title}
@@ -82,7 +83,11 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       <div className="mt-10 grid gap-10 md:mt-12 md:grid-cols-[1fr_260px] md:gap-14">
         <div className="min-w-0">
-          <ProjectMedia project={project} />
+          <ProjectMedia
+            project={project}
+            viewTransitionName={`project-cover-${project.slug}`}
+            eager
+          />
           {project.body?.map((section) => (
             <section key={section.heading} className="mt-10">
               <h2 className="text-xl font-medium tracking-tight">{section.heading}</h2>
@@ -98,6 +103,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <aside aria-label="Project details" className="self-start md:sticky md:top-28">
           <dl className="space-y-6 border-t pt-6 md:border-t-0 md:pt-0">
             <Fact label="Status">{statusLabel(project)}</Fact>
+            <Fact label="Type">{kindLabel(project.kind)}</Fact>
             {project.year !== undefined && <Fact label="Year">{project.year}</Fact>}
             {project.tags.length > 0 && (
               <Fact label="Built with">
@@ -121,6 +127,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <nav aria-label="Next project" className="mt-16 border-t pt-8 md:mt-24">
           <Link
             to={`/projects/${next.slug}`}
+            viewTransition
             className="group flex items-center justify-between gap-4 py-2"
           >
             <span>

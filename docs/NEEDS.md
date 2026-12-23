@@ -5,21 +5,18 @@ Nothing here may be faked: the content test and the launch gate (`npm run test:l
 
 ## Resume
 
-- [ ] Published resume is the Oct 2026 PDF (phone number included). It says Kumon Richmond Hill started Mar 2021, but the site shows Mar 2022 ("three and a half years"). Confirm which is right and fix the other.
-- [ ] Space Mining is no longer on the resume (replaced by Lumen and Fillsight). It is still on the site; say if it should come off.
+- [ ] The published Dec 2026 resume still calls LooPlanner "UW Course Planner". Send a new PDF once it is renamed; replace `public/resume.pdf` and `public/resume.png`.
 
 ## Projects
 
-- [ ] **GitHub links still missing** for Space Mining and Electronic Empire (no repos yet). Send URLs when they exist; the pill and button appear automatically.
-- [ ] Space Mining is a collaborative project on your resume: send the collaborator name(s) if you want them credited on its page.
-- [ ] **Person Tracker** uses `harryliu1125/Person_Tracker`. Year (2025) and tags (Python, OpenCV, Raspberry Pi) come from your resume; status is set to completed. Confirm.
-- [ ] Write-ups per project (`body` in `src/content/projects.ts`) once the GitHub READMEs exist. Pages work without them.
-- [ ] Optional: bullets for Haneco Energy and Kumon Markham, and detail for the Richmond Hill Public Library role (dates only today). Company URLs (`url`) if you want the company names linked.
-- Note: Haneco is set to end Dec 2026. From Jan 2027 the About "Now" card automatically moves on to the next current role (Kumon), so revisit the site then.
+- [ ] What Ayrton learned from LooPlanner, Lumen, Fillsight, Electronic Empire and Person Tracker (he is sending these later).
+- [ ] **Space Mining**: a screenshot (it has a designed cover until then), a short write-up, and the collaborator name(s) if they want credit.
+- [ ] **GitHub links** for Space Mining and Electronic Empire (no repos yet). The pill and button appear once `links.github` is set.
+- [ ] Optional: detail for the Richmond Hill Public Library role (dates only today), and company URLs (`url`) to link the company names.
+- Note: Haneco is set to end Dec 2026. From Jan 2027 the About "Now" card moves on to the next current role (Kumon), so revisit the site then.
 
-## Blocks launch (M8)
+## Design
 
-- [ ] A screenshot per project, WebP, about 1280x800 (16:10): Lumen, Fillsight, Electronic Empire, LooPlanner, Space Mining, Person Tracker. `npm run test:launch` fails until they exist.
 - [ ] Optional: exact dark-theme colour values from Figma (current dark tokens are sampled by eye).
 
 ## Before deploy (Vercel side, not code)
