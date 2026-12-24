@@ -15,6 +15,7 @@ export const profile: Profile = {
   },
   showcase: ['looplanner', 'skill-router', 'relay', 'f1-fantasy'],
   showcaseLeads: ['looplanner', 'skill-router', 'relay'],
+  now: { label: 'School term', title: 'Back at Waterloo for 2B', previousRole: 'haneco-energy' },
   basedIn: { from: 'Markham, ON', to: 'Waterloo, ON' },
   toolbox: [
     'Python',
@@ -31,8 +32,9 @@ export const profile: Profile = {
     'Figma',
   ],
   offTheClock: [
-    { activity: 'Badminton', cadence: '2–3× / week' },
+    { activity: 'Badminton', cadence: 'occasional' },
     { activity: 'Gym', cadence: 'daily' },
+    { activity: 'Experimenting with AI', cadence: 'every day' },
     { activity: 'Family + friends', cadence: 'always' },
   ],
   sections: {
