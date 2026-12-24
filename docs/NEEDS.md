@@ -13,7 +13,7 @@ Nothing here may be faked: the content test and the launch gate (`npm run test:l
 - [ ] **Space Mining**: a screenshot (it has a designed cover until then), a short write-up, and the collaborator name(s) if they want credit.
 - [ ] **GitHub links** for Space Mining and Electronic Empire (no repos yet). The pill and button appear once `links.github` is set.
 - [ ] Optional: detail for the Richmond Hill Public Library role (dates only today), and company URLs (`url`) to link the company names.
-- Note: Haneco is set to end Dec 2026. From Jan 2027 the About "Now" card moves on to the next current role (Kumon), so revisit the site then.
+- Note: the About "Now" card is set by hand in `profile.now` (2B school term, previously Haneco). Update it when the next term or job starts.
 
 ## Design
 

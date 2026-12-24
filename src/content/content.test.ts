@@ -45,6 +45,10 @@ describe('content integrity (always on)', () => {
     }
   })
 
+  it('points the Now card at a real previous role', () => {
+    expect(experience.map((e) => e.id)).toContain(profile.now.previousRole)
+  })
+
   it('has unique experience ids', () => {
     const ids = experience.map((e) => e.id)
     expect(new Set(ids).size).toBe(ids.length)

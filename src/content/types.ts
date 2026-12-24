@@ -52,6 +52,8 @@ export interface Profile {
   showcase: readonly string[]
   /** The showcase slugs that may come up first. */
   showcaseLeads: readonly string[]
+  /** About "Now" card; previousRole is an experience id. */
+  now: { label: string; title: string; previousRole: string }
   basedIn: { from: string; to: string }
   toolbox: string[]
   offTheClock: { activity: string; cadence: string }[]
