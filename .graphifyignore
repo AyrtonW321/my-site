@@ -1,0 +1,12 @@
+node_modules/
+dist/
+design/
+docs/
+test-results/
+playwright-report/
+graphify-out/
+.claude/
+.codex/
+.impeccable/
+*.md
+package-lock.json
