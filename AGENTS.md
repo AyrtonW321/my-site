@@ -23,7 +23,7 @@ Ayrton Wong's personal portfolio. Vite 8 + React 19 + TS 6 (strict) + Tailwind 4
 
 - Default branch is `master` locally (plan said `main`). One branch per milestone (`feat/m1-shell`, …); Conventional Commits; PR with CI green.
 - This dir is its own git root; never stage from outside it. `design/` is gitignored (local Figma exports).
-- **Ask Ayrton before every production deploy.** One yes covers one deploy.
+- **Ask Ayrton before every production deploy.** One yes covers one deploy. Every push to `master` deploys unless its latest commit message (the merge commit for a PR) contains `[skip deploy]`.
 
 ## graphify
 
