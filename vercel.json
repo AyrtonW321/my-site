@@ -1,3 +1,4 @@
 {
+  "ignoreCommand": "git log -1 --format=%B | grep -qF '[skip deploy]'",
   "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }]
 }

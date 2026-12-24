@@ -29,3 +29,6 @@ design/
 # Playwright
 test-results/
 playwright-report/
+
+# graphify output, rebuilt locally
+graphify-out/
